@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker - Quản lý môn học</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../css/subject-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="logo">
+                <p>📚</p>
+                <div>
+                    <strong>Study Tracker</strong>
+                    <p>Quản lý tiến độ học tập</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul id="sidebar-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-chart-line"></i> Thống kê
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="./subject-management.html" class="nav-link">
+                            <i class="fa-regular fa-folder"></i> Quản lý môn học
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a href="./session-managerment.html" class="nav-link">
+                            <i class="fa-solid fa-book"></i> Quản lý bài học
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div> 
+            
+        
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <a href="./home-page.html" style="color: black;"><i class="fa-solid fa-table-cells-large"></i></a>
+                </div>
+                <div class="header-right">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-circle-question"></i>
+                    <i class="fa-solid fa-gear"></i>
+                    <img src="/assets/avatar_nu.jpg" alt="Avatar" class="user-avatar">
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="title-row">
+                    <h1>Môn học</h1>
+                    <div class="title-actions">
+                        <select id="sort-select" class="status-filter">
+                            <option value="">-- Sắp xếp --</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Ngừng hoạt động</option>
+                            <option value="nameAtoZ">Tên A → Z</option>
+                            <option value="nameZtoA">Tên Z → A</option>
+                            <option value="dateOtoN">Cũ → Mới</option>
+                            <option value="dateNtoO">Mới → Cũ</option>
+                        </select>
+                        <button type="button" id="btn-add-new-subject" class="btn-add">
+                            Thêm mới môn học
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-row">
+                    <div class="search-wrapper">
+                        <input id="search-subject" type="text" placeholder="Tìm kiếm môn học theo tên...">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tên môn học <i class="fa-solid fa-arrow-down-long"></i></th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody">
+                        <!-------             ------->
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <!--  -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+<!-- Thông báo xác nhận xóa môn học -->
+<div id="overlay-confirm-delete-subject">
+        <div class="container-delete">
+            <div class="content-delete">
+                <img src="../icons/warning.png" alt="">
+                <h4>Xác nhận</h4>
+                <p>Bạn có chắc chắn muốn xóa môn học <strong id="name-subject-delete"></strong> khỏi hệ thống không?</p>
+            </div>
+            <div class="btn-confirm">
+                <button id="btn-cancle-delete" class="btn-cancle-delete">Hủy</button>
+                <button id="btn-confirm-delete" class="btn-confirm-delete">Xóa</button>
+            </div>
+        </div>
+    </div>
+<!-- Thông báo xóa thành công -->
+<div id="overlay-notification-delete-success-subject">
+    <div class="container-notification">
+        <div class="content">
+            <h4 class="title-box"><img src="../icons/check_circle.png" alt=""> Thành công</h4>
+            <p>Xóa môn học thành công</p>
+        </div>
+            <button id="exit-delete-success" class="btn-close"><img src="../icons/_BaseCloseButton.png" alt=""></button>
+    </div>
+</div>
+
+<!--Sửa  -->
+<div id="overlay-edit">
+    <div class="container-add-subject">
+        <form id="form-edit-subject">
+            <div class="title-add">
+                <h4>Cập nhật môn học</h4> 
+                <button type="button" id="closeModalEdit">
+                    <i class="fa-light fa-x"></i>
+                </button>
+            </div>
+            
+            <div>
+                <label><strong>Tên môn học</strong></label><br>
+                <input id="name-edit-subject" class="input-name-subject" type="text">
+                <div id="errorNameEdit" class="error-message"></div>
+            </div>
+            <br>
+
+            <div>
+                <label><strong>Trạng thái</strong></label><br>
+                <input type="radio" name="statusEdit" value="Đang hoạt động"> Đang hoạt động
+                <input type="radio" name="statusEdit" value="Ngừng hoạt động"> Ngừng hoạt động
+            </div>
+            <br>
+
+            <div class="btn">
+                <button type="button" class="btn-cancle" id="cancelBtnEdit">Hủy</button>
+                <button type="submit" class="btn-edit">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Thêm môn mới -->
+<div id="overlay-add-new-subject" style="display: none;">
+    <div class="container-add-subject">
+        <form id="form-add-new-subject">
+            <div class="title-add">
+                <h4>Thêm mới môn học</h4> 
+                <button type="button" id="closeModalAdd">
+                    <i class="fa-light fa-x"></i>
+                </button>
+            </div>
+            
+            <div>
+                <label><strong>Tên môn học</strong></label><br>
+                <input id="name-new-subject" class="input-name-subject" type="text">
+                <div id="errorNameAdd" class="error-message"></div>
+            </div>
+            <br>
+
+            <div>
+                <label><strong>Trạng thái</strong></label><br>
+                <input type="radio" name="statusAdd" value="Đang hoạt động" checked> Đang hoạt động
+                <input type="radio" name="statusAdd" value="Ngừng hoạt động"> Ngừng hoạt động
+            </div>
+            <br>
+
+            <div class="btn">
+                <button type="button" class="btn-cancle" id="cancelBtnAdd">Hủy</button>
+                <button type="submit" class="btn-add">Thêm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <script src="../js/subject-management.js"></script>
+</body>
+</html>

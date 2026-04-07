@@ -1,0 +1,47 @@
+body{
+    background-color: #344054B2;
+}
+
+.title-box img{
+    width: 24px;
+    height: 24px;
+}
+
+.title-box{
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    color: #FFFFFF;
+}
+
+
+.content p{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+    color: #F4F6FA;
+    padding-left: 30px;
+}
+
+.btn-close{
+    background-color: transparent;
+    cursor: pointer;
+    
+    padding-right: 20px;
+    border: none;
+    
+}
+
+.container-notification{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(0,0,0,0.5);
+    width: 450px;
+    padding-left: 16px;
+    border-radius: 16px;
+    
+    display: flex;
+    justify-content: space-between;
+    
+}

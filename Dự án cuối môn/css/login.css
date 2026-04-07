@@ -1,0 +1,94 @@
+body{
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    background-color: #F8FAFC;
+}
+
+form {
+    margin: 80px 20px; 
+}
+
+form h1{
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: -2%;
+    color: #090914;
+
+}
+
+form #content-login{
+    color: #52525B;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 30px;
+
+}
+
+.input-email,
+.input-password {
+    width: 100%; 
+    max-width: 400px; 
+    height: 50px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    margin: 10px 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.border-input-error{
+    border: 1px solid #DC2626;
+}
+
+
+button {
+    width: 100%;
+    max-width: 400px;
+    height: 50px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+a{
+    text-decoration: none;
+    color: #2563EB;
+}
+
+form input[type="checkbox"] {
+    
+    margin-right: 6px;
+}
+
+.not-account{
+    color: #64748B;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+}
+
+@media (max-width: 450px) {
+    form h1 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    form #content-login {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .input-email,
+    .input-password,
+    button {
+        max-width: 100%;
+    }
+
+    form {
+        margin: 50px 15px;
+    }
+}

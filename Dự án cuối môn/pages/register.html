@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <link rel="stylesheet" href="../css/register.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="container-register">
+        <div class="title-register">
+            <h2>Đăng ký tài khoản</h2>
+            <p>Đăng ký tài khoản để sử dụng dịch vụ</p>
+        </div>
+
+        <div>
+            <form action="">
+                <div>
+                    <label for="">Họ và tên đệm</label><br>
+                    <input id="input-middlename" class="input-middlename" type="text" required>
+                    <p id="error-middlename" style="color: #DC2626; margin-top: 5px;"></p>
+                </div>
+                
+                <div>
+                    <label for="">Tên</label><br>
+                    <input id="input-name" class="input-name" type="text" required>
+                    <p id="error-name" style="color: #DC2626; margin-top: 5px;"></p>
+                </div><br>
+                
+
+                <label for="">Email</label><br>
+                <input id="input-email" class="input-email" type="text" placeholder="you@company.com" required><br>
+                <p id="error-email" style="color: #DC2626; margin-top: 5px;"></p>
+
+                <br>
+                <label for="">Mật khẩu</label><br>
+                <input id="input-password" class="input-password" type="text" required>
+                <p id="error-password" style="color: #DC2626; margin-top: 5px;"></p>
+
+                <br>
+                <label for="">Mật khẩu xác nhận</label><br>
+                <input id="input-repassword" class="input-password" type="text" required>
+                <p id="error-repassword" style="color: #DC2626; margin-top: 5px;"></p>
+
+                <br>
+                <input id="agree-to-the-police" type="checkbox" required> Bạn đồng ý với <a href="">chính sách và điều khoản</a>
+                <br><br>
+                <button id="btn-submit" class="btn-submit">Đăng ký</button>
+            </form>
+            <br>
+                <p>Bạn đã có tài khoản? <a href="../pages/login.html">Đăng nhập</a></p>
+            
+        </div>
+    </div>
+        
+
+    <script src="../js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+body{
+    font-family: "Inter", sans-serif;
+}
+
+#container-register{
+    text-align: center;
+    margin-top: 60px;
+    
+}
+
+.title-register{
+    height: 94px;
+    margin-bottom: 30px;
+}
+
+.title-register h2{
+    color: #101828;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -2%;
+}
+
+.title-register p{
+    color: #667085;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+
+}
+
+label{
+    color: #344054;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.btn-submit{
+    width: 480px;
+    height: 48px;
+    background-color: #007AFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+}
+
+.input-middlename,
+.input-name,
+.input-email,
+.input-password{
+    width: 480px;
+    height: 48px;
+    border: 1px solid #D0D5DD;
+    
+    border-radius: 8px;
+}
+
+.border-input-error{
+    border: 1px solid #DC2626;
+}
+
+a{
+    text-decoration: none;
+    color: #007AFF;
+}
+
+@media (max-width: 450px) {
+    #container-register {
+        margin-top: 50px;
+        padding: 0 16px;
+    }
+
+    .input-middlename,
+    .input-name,
+    .input-email,
+    .input-password,
+    .btn-submit {
+        width: 100%; 
+        max-width: 100%;
+    }
+
+    .btn-submit {
+        height: 44px;
+    }
+
+    .title-register h2 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .title-register p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+}
